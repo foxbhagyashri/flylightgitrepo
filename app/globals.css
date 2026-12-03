@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy-950: #0b0c39;
+  --color-navy-900: #0e104b;
+  --color-navy-800: #14176c;
+  --color-navy-700: #171a7c;
+  --color-navy-600: #191d88;
+  --color-navy-400: #474aa0;
+  --color-navy-300: #6568af;
+  --color-navy-100: #b8b9da;
+  --color-navy-50: #ecf6fa;
+
+  --color-amber-500: #f7a400;
+  --color-amber-600: #e19500;
+  --color-amber-400: #f9b633;
+  --color-amber-100: #fde3b0;
+  --color-amber-50: #fef6e6;
+
+  --color-body: #3e4073;
+  --color-heading: #14176c;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+.animate-marquee {
+  animation: marqueeScroll 28s linear infinite;
+}
